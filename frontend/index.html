@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema inteligente de detección de spam mediante Machine Learning. Clasifica correos como Spam o No Spam usando Regresión Logística y Red Neuronal.">
+    <title>SpamShield AI · Detección Inteligente de Spam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ═══════════ NAVIGATION ═══════════ -->
+    <nav id="main-nav" class="glass-nav">
+        <div class="nav-brand-wrapper">
+            <div class="nav-brand">
+                <i class="fas fa-shield-halved"></i>
+                <span>SpamShield <em>AI</em></span>
+                <i class="fas fa-chevron-down nav-chevron"></i>
+            </div>
+            <div class="nav-dropdown">
+                <a href="#hero" class="nav-link active" data-section="hero">
+                    <i class="fas fa-house"></i> Inicio
+                </a>
+                <a href="#individual" class="nav-link" data-section="individual">
+                    <i class="fas fa-envelope-open-text"></i> Individual
+                </a>
+                <a href="#batch" class="nav-link" data-section="batch">
+                    <i class="fas fa-layer-group"></i> Lote
+                </a>
+                <a href="#metrics" class="nav-link" data-section="metrics">
+                    <i class="fas fa-chart-bar"></i> Métricas
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════ HERO SECTION ═══════════ -->
+    <section id="hero" class="section hero-section">
+        <div class="hero-bg-effects">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-robot"></i> Machine Learning
+            </div>
+            <h1>Detección Inteligente de <span class="gradient-text">Spam</span></h1>
+            <p class="hero-subtitle">
+                Sistema avanzado de clasificación de correos electrónicos con inteligencia artificial.
+                Identifica amenazas de spam con alta precisión usando modelos de aprendizaje automático.
+            </p>
+            <div class="hero-cards">
+                <div class="info-card glass-card">
+                    <div class="card-icon" style="--accent: #a855f7">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Dataset</h3>
+                    <p>Spambase — UCI ML Repository</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> 4,601 muestras reales</li>
+                        <li><i class="fas fa-check"></i> 57 características numéricas</li>
+                        <li><i class="fas fa-check"></i> 2 clases: Spam / No Spam</li>
+                    </ul>
+                </div>
+                <div class="info-card glass-card">
+                    <div class="card-icon" style="--accent: #06b6d4">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Modelos</h3>
+                    <p>Dos algoritmos entrenados y optimizados:</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Regresión Logística</li>
+                        <li><i class="fas fa-check"></i> Red Neuronal (MLP)</li>
+                    </ul>
+                </div>
+                <div class="info-card glass-card">
+                    <div class="card-icon" style="--accent: #f97316">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <h3>¿Qué Predice?</h3>
+                    <p>Analiza frecuencias de palabras y caracteres:</p>
+                    <ul>
+                        <li><span class="tag tag-danger"><i class="fas fa-bug"></i> Spam</span></li>
+                        <li><span class="tag tag-success"><i class="fas fa-check-circle"></i> No Spam</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Performance Summary -->
+        <div id="performance-summary" class="performance-summary">
+            <h2><i class="fas fa-trophy"></i> Rendimiento de los Modelos</h2>
+            <div id="perf-cards" class="perf-cards">
+                <p class="loading-text"><i class="fas fa-spinner fa-spin"></i> Cargando métricas…</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ INDIVIDUAL PREDICTION ═══════════ -->
+    <section id="individual" class="section">
+        <div class="section-header">
+            <h2><i class="fas fa-envelope-open-text"></i> Predicción Individual</h2>
+            <p>Ingresa las características del correo electrónico para obtener una predicción inmediata.</p>
+        </div>
+
+        <div class="prediction-layout">
+            <div class="form-panel glass-card">
+                <div class="form-header">
+                    <h3><i class="fas fa-sliders"></i> Características del Email</h3>
+                    <div class="model-selector">
+                        <label for="model-select-single">Modelo:</label>
+                        <select id="model-select-single">
+                            <option value="logistic_regression">Regresión Logística</option>
+                            <option value="neural_network">Red Neuronal (MLP)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="features-grid" class="features-grid">
+                    <p class="loading-text"><i class="fas fa-spinner fa-spin"></i> Cargando campos…</p>
+                </div>
+
+                <div class="form-actions">
+                    <button id="btn-predict" class="btn btn-primary btn-glow">
+                        <i class="fas fa-magnifying-glass"></i> Predecir
+                    </button>
+                    <button id="btn-reset" class="btn btn-outline">
+                        <i class="fas fa-rotate-left"></i> Reiniciar
+                    </button>
+                    <button id="btn-fill-example" class="btn btn-ghost">
+                        <i class="fas fa-wand-magic-sparkles"></i> Ejemplo
+                    </button>
+                </div>
+            </div>
+
+            <div id="result-panel" class="result-panel glass-card hidden">
+                <h3><i class="fas fa-bullseye"></i> Resultado</h3>
+                <div id="prediction-result" class="prediction-result"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ BATCH PREDICTION ═══════════ -->
+    <section id="batch" class="section">
+        <div class="section-header">
+            <h2><i class="fas fa-layer-group"></i> Predicción por Lote</h2>
+            <p>Sube un archivo CSV con múltiples muestras y obtén predicciones para todas a la vez.</p>
+        </div>
+
+        <div class="batch-layout">
+            <div class="upload-panel glass-card">
+                <div class="form-header">
+                    <h3><i class="fas fa-cloud-arrow-up"></i> Subir Archivo</h3>
+                    <div class="model-selector">
+                        <label for="model-select-batch">Modelo:</label>
+                        <select id="model-select-batch">
+                            <option value="logistic_regression">Regresión Logística</option>
+                            <option value="neural_network">Red Neuronal (MLP)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="drop-zone" class="drop-zone">
+                    <i class="fas fa-cloud-arrow-up drop-icon"></i>
+                    <p>Arrastra tu archivo CSV aquí</p>
+                    <span>o haz clic para seleccionar</span>
+                    <input type="file" id="csv-file" accept=".csv" hidden>
+                </div>
+                <p id="file-name" class="file-name"></p>
+                <p class="help-text">El CSV debe tener las 57 columnas de features (descarga el ejemplo)</p>
+
+                <div class="form-actions">
+                    <button id="btn-predict-batch" class="btn btn-primary btn-glow" disabled>
+                        <i class="fas fa-bolt"></i> Predecir Lote
+                    </button>
+                    <a id="btn-download-sample" href="/api/sample-csv" class="btn btn-outline">
+                        <i class="fas fa-download"></i> CSV de Ejemplo
+                    </a>
+                </div>
+            </div>
+
+            <div id="batch-results" class="batch-results hidden">
+                <div class="glass-card">
+                    <h3><i class="fas fa-table"></i> Resultados del Lote</h3>
+                    <div id="batch-table-container" class="table-container"></div>
+                </div>
+
+                <div id="batch-metrics-panel" class="glass-card hidden">
+                    <h3><i class="fas fa-chart-pie"></i> Métricas del Lote</h3>
+                    <div id="batch-metrics-content"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ METRICS / RESULTS ═══════════ -->
+    <section id="metrics" class="section">
+        <div class="section-header">
+            <h2><i class="fas fa-chart-bar"></i> Resultados del Entrenamiento</h2>
+            <p>Métricas y matrices de confusión obtenidas con el conjunto de prueba (20% del dataset).</p>
+        </div>
+
+        <div id="metrics-grid" class="metrics-grid">
+            <p class="loading-text"><i class="fas fa-spinner fa-spin"></i> Cargando métricas…</p>
+        </div>
+
+        <div class="interpretation glass-card">
+            <h3><i class="fas fa-lightbulb"></i> Interpretación de Métricas</h3>
+            <div class="interp-grid">
+                <div class="interp-item">
+                    <strong>Accuracy</strong>
+                    <p>Porcentaje total de predicciones correctas sobre todas las muestras.</p>
+                </div>
+                <div class="interp-item">
+                    <strong>Precision</strong>
+                    <p>De los emails clasificados como Spam, ¿cuántos realmente lo son?</p>
+                </div>
+                <div class="interp-item">
+                    <strong>Recall</strong>
+                    <p>De todos los emails Spam reales, ¿cuántos logró detectar el modelo?</p>
+                </div>
+                <div class="interp-item">
+                    <strong>F1 Score</strong>
+                    <p>Media armónica entre Precision y Recall. Ideal para clases desbalanceadas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer class="footer">
+        <p>
+            <i class="fas fa-shield-halved"></i>
+            SpamShield AI — Sistema de uso académico y educativo
+        </p>
+        <p class="footer-sub">Dataset: Spambase (UCI) · Modelos: scikit-learn · Backend: Flask</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
